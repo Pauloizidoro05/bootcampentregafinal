@@ -1,0 +1,17 @@
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 15px;
+  background: #1e1e1e;
+  color: #00ff88;
+}
+
+h1 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+#frase {
+  font-size: 16px;
+  font-style: italic;
+}

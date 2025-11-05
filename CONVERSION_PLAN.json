@@ -1,0 +1,12 @@
+{
+  "actions": [
+    "Create apps/web PWA (Vite + React) if not present; otherwise adapt web files to include manifest.webmanifest and service-worker",
+    "Create apps/api Node/Express backend exposing sample endpoints and proxy to chosen public API if needed",
+    "Add Dockerfiles for web and api, docker-compose.yml",
+    "Add Playwright E2E test and Jest unit tests (simple smoke tests)",
+    "Add GitHub Actions workflow .github/workflows/ci.yml for build, tests, lighthouse, artifacts",
+    "Add README.md with run instructions and deployment to GitHub Pages steps",
+    "Produce a zip of the prepared monorepo at /mnt/data/bootcamp2-pwa-ready.zip"
+  ],
+  "notes": "I'll create minimal but complete project scaffolding and integrate with existing extension code where found."
+}

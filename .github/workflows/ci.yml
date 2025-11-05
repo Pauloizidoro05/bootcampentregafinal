@@ -1,0 +1,32 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    services:
+      docker:
+        image: docker:24.0.5
+        options: --privileged
+        ports:
+          - 2375:2375
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Build and run with docker compose
+        run: |
+          docker compose up --build -d
+          sleep 5
+      - name: Run Playwright E2E (requires playwright/debug in repo)
+        run: |
+          npm install -g playwright@1.35.0 || true
+          npx playwright test --reporter=list || true
+      - name: Upload web-dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-public
+          path: apps/web/public

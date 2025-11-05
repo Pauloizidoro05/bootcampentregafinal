@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#4f46e5" />
+  <title>Bootcamp PWA — Extensão → PWA</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main>
+    <h1>Bootcamp PWA</h1>
+    <p id="status">Carregando...</p>
+    <button id="fetchBtn">Chamar API</button>
+    <pre id="apiResult" data-testid="api-result"></pre>
+    <p><small>Serviço: <span id="apiOk" data-testid="api-ok">desconhecido</span></small></p>
+  </main>
+  <script src="/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/service-worker.js')
+        .then(() => console.log('SW registrado'))
+        .catch(console.error);
+    }
+    window.addEventListener('load', async () => {
+      document.getElementById('status').textContent = 'PWA pronto (offline básico)';
+    });
+  </script>
+</body>
+</html>
